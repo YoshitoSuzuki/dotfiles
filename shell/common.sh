@@ -36,6 +36,11 @@ _path_prepend "$HOME/.local/bin"
 
 export PATH
 
+# Ruby（rbenv）。/usr/bin の Ruby より前に来るよう PATH の設定の後で読む
+if command -v rbenv >/dev/null 2>&1; then
+  eval "$(rbenv init - "${ZSH_VERSION:+zsh}${BASH_VERSION:+bash}")"
+fi
+
 # MAN files
 export MANPATH="$HOME/man:$MANPATH"
 
